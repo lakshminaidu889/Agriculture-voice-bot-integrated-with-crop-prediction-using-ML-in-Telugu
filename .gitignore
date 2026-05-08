@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Django / local runtime data
+CODE/db.sqlite3
+DATABASE/db.sqlite3
+CODE/crop_model.pkl
+CODE/media/profile_photos/
+CODE/media/eda/
+CODE/media/temp/
+CODE/response.mp3
+
+# Environment and secrets
+.env
+CODE/.env
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

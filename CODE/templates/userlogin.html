@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>యూజర్ లాగిన్</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* (Same CSS – unchanged) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #1e1e2d;
+            padding: 20px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            background: #29293f;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #464670;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+        }
+
+        .login-container {
+            width: 380px;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .login-container h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .input-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-container input {
+            width: 100%;
+            padding: 12px 45px;
+            border-radius: 8px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #0f4c75;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .register-link {
+            margin-top: 15px;
+        }
+
+        .instruction-box {
+            margin-top: 20px;
+            padding: 15px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>వాయిస్ బాట్ 🔊</h2>
+
+            <a href="{% url 'basefunction' %}">
+                <i class="fas fa-home"></i> హోమ్
+            </a>
+
+            <a href="{%url 'userregister'%}">
+                <i class="fas fa-user-plus"></i> నమోదు
+            </a>
+
+            <a href="{% url 'userlogin' %}">
+                <i class="fas fa-sign-in-alt"></i> యూజర్ లాగిన్
+            </a>
+
+            <a href="{% url 'adminlogin' %}">
+                <i class="fas fa-user-shield"></i> అడ్మిన్ లాగిన్
+            </a>
+        </div>
+
+        <!-- Main Login Form -->
+        <div class="main">
+            <div class="login-container">
+                <h2>యూజర్ లాగిన్</h2>
+
+                <!-- Messages -->
+                {% if messages %}
+                {% for message in messages %}
+                <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                <form method="POST" action="{%url 'userlogincheck'%}">
+                    {% csrf_token %}
+
+                    <div class="input-container">
+                        <i class="fas fa-user"></i>
+                        <input type="email" name="email" placeholder="ఈమెయిల్ నమోదు చేయండి" required>
+                    </div>
+
+                    <div class="input-container">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="password" placeholder="పాస్‌వర్డ్ నమోదు చేయండి" required>
+                    </div>
+
+                    <button type="submit" class="login-btn">లాగిన్</button>
+                </form>
+
+                <!-- Register Link -->
+                <div class="register-link">
+                    <p>ఖాతా లేదా? 
+                        <a href="{%url 'userregister'%}">ఇక్కడ క్లిక్ చేసి నమోదు చేయండి</a>
+                    </p>
+                </div>
+
+                <!-- Instruction Box -->
+                <div class="instruction-box">
+                    <h3>🔹 యూజర్ లాగిన్ సూచనలు</h3>
+                    <p>
+                        మీ నమోదు చేసిన ఈమెయిల్ మరియు పాస్‌వర్డ్ ఉపయోగించి లాగిన్ అవ్వండి.<br>
+                        ఇంకా నమోదు చేయకపోతే "నమోదు" పై క్లిక్ చేసి కొత్త ఖాతా సృష్టించండి.
+                    </p>
+                </div>
+
+                <div class="footer">
+                    &copy; వ్యవసాయ వాయిస్ బాట్. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి.
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>అడ్మిన్ ప్యానెల్</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #1e1e2d;
+            padding: 20px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            background: #29293f;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #464670;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .welcome-message {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .logged-in-user {
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .logout-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🔊 వాయిస్ బాట్ 🔊</h2>
+
+        <a href="{% url 'AdminHome' %}"><i class="fas fa-home"></i> హోమ్</a>
+        <a href="{%url 'RegisterUsersView'%}"><i class="fas fa-list"></i> వినియోగదారుల జాబితా</a>
+        <a href="{% url 'adminlogin' %}"><i class="fas fa-sign-out-alt"></i> లాగ్ అవుట్</a>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="welcome-message">
+            అడ్మిన్ ప్యానెల్‌కు స్వాగతం 👋
+        </div>
+
+        <div class="logged-in-user">
+            లాగిన్ అయిన వినియోగదారు: <strong>{{ user_name }}</strong>
+        </div>
+
+        <form method="POST" action="{% url 'adminlogout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> లాగ్ అవుట్
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

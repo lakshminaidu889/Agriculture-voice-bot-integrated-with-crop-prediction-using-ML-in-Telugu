@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>నమోదు | ప్యానెల్</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* (Same CSS - no change) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #1e1e2d;
+            padding: 20px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            background: #29293f;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #464670;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 700px;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .login-container h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-container input,
+        .input-container select {
+            width: 100%;
+            padding: 12px 45px;
+            border-radius: 8px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1e3c72;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>వాయిస్ బాట్ 🔊</h2>
+
+            <a href="{% url 'basefunction' %}">
+                <i class="fas fa-home"></i> హోమ్
+            </a>
+
+            <a href="{%url 'userregister'%}">
+                <i class="fas fa-user-plus"></i> నమోదు
+            </a>
+
+            <a href="{% url 'userlogin' %}">
+                <i class="fas fa-sign-in-alt"></i> యూజర్ లాగిన్
+            </a>
+
+            <a href="{% url 'adminlogin' %}">
+                <i class="fas fa-user-shield"></i> అడ్మిన్ లాగిన్
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <div class="login-container"><br>
+                <h2>యూజర్ నమోదు</h2>
+
+                <!-- Messages -->
+                {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                    <li
+                        class="{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% endif %}">
+                        {{ message }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="form-grid">
+
+                        <!-- Left Column -->
+                        <div class="form-column">
+                            <div class="input-container">
+                                <i class="fas fa-user"></i>
+                                {{ form.name }}
+                            </div>
+
+                            <div class="input-container">
+                                <i class="fas fa-envelope"></i>
+                                {{ form.email }}
+                            </div>
+
+                            <div class="input-container">
+                                <i class="fas fa-phone"></i>
+                                {{ form.mobile }}
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="form-column">
+                            <div class="input-container">
+                                <i class="fas fa-lock"></i>
+                                {{ form.password }}
+                            </div>
+
+                            <div class="input-container">
+                                <i class="fas fa-lock"></i>
+                                {{ form.confirm_password }}
+                            </div>
+
+                            <div class="input-container">
+                                <!--{{ form.profile_photo }}-->
+                                 <div class="input-container">
+    <input type="file" id="fileInput" name="profile_photo" hidden>
+
+    <button type="button" onclick="document.getElementById('fileInput').click()">
+        📁 ఫైల్ ఎంచుకోండి
+    </button>
+
+    <span id="fileName">ఫైల్ ఎంచుకోలేదు</span>
+</div>
+
+<script>
+document.getElementById('fileInput').addEventListener('change', function () {
+    if (this.files.length > 0) {
+        document.getElementById('fileName').innerText = this.files[0].name;
+    } else {
+        document.getElementById('fileName').innerText = "ఫైల్ ఎంచుకోలేదు";
+    }
+});
+</script>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <br><button type="submit" class="login-btn">నమోదు చేయండి</button>
+                </form>
+
+                <div class="footer">
+                    ఇప్పటికే ఖాతా ఉందా?
+                    <a href="{% url 'userlogin' %}">లాగిన్ చేయండి</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

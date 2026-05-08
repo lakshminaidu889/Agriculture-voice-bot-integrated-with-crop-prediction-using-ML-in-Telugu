@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>పంట అంచనా ఫలితాలు</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #1e1e2d;
+            padding: 20px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            background: #29293f;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #464670;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            padding: 20px;
+            color: white;
+        }
+
+        .table-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 700px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+        }
+
+        table, th, td {
+            border: 1px solid white;
+        }
+
+        th, td {
+            padding: 10px;
+        }
+
+        th {
+            background-color: rgba(0,0,0,0.4);
+        }
+
+        .suggested-crop {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .retry-link {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #29293f;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .retry-link:hover {
+            background: #464670;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🔊 వాయిస్ బాట్ 🔊</h2>
+
+        <div class="profile">
+            <img src="{{ user.profile_photo.url }}" alt="User Image">
+            <h2>{{ user }}</h2>
+        </div>
+
+        <a href="{% url 'userhome' name %}"><i class="fas fa-home"></i> హోమ్</a>
+        <a href="{% url 'dataset_view'%}"><i class="fas fa-database"></i> డేటాసెట్</a>
+        <a href="{% url 'chatfunction' %}"><i class="fa-solid fa-robot"></i> వాయిస్ బాట్ ప్రారంభించండి</a>
+        <a href="{% url 'train_model_view' %}"><i class="fa fa-brain"></i> శిక్షణ</a>
+        <a href="{% url 'predict_crop_view' %}"><i class="fa fa-leaf"></i> పంట అంచనా</a>
+        <a href="{% url 'userlogin' %}"><i class="fas fa-sign-out-alt"></i> లాగ్ అవుట్</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <h2>📊 వాయిస్ ఆధారిత పంట సిఫార్సు</h2>
+
+        <div class="table-container">
+            <h3>➡️ ఇచ్చిన వివరాలు</h3>
+            <br>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>పరామితి</th>
+                        <th>విలువ</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for key, value in inputs.items %}
+                    <tr>
+                        <td>{{ key }}</td>
+                        <td>{{ value }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="suggested-crop">
+            🌱 సూచించబడిన పంట: <strong>{{ prediction }}</strong>
+        </div>
+
+        <a href="{% url 'chatfunction' %}" class="retry-link">
+            🔄 మళ్లీ ప్రయత్నించండి
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

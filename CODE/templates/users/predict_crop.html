@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 పంట అంచనా ఫారం</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #1e1e2d;
+            padding: 20px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            background: #29293f;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #464670;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            padding: 20px;
+            color: white;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 700px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        form input {
+            padding: 10px;
+            border-radius: 8px;
+            width: 100%;
+            border: none;
+        }
+
+        form button {
+            background: #1e1e2d;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        form button:hover {
+            background: #464670;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+        }
+
+        th {
+            background: #1e1e2d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🔊 వాయిస్ బాట్ 🔊</h2>
+
+        <div class="profile">
+            {% if user.profile_photo %}
+            <img src="{{ user.profile_photo.url }}">
+            {% else %}
+            <img src="https://via.placeholder.com/100">
+            {% endif %}
+            <h3>{{ user.username }}</h3>
+        </div>
+
+        <a href="{% url 'userhome' name %}"><i class="fas fa-home"></i> హోమ్</a>
+        <a href="{% url 'dataset_view' %}"><i class="fas fa-database"></i> డేటాసెట్</a>
+        <a href="{% url 'chatfunction' %}"><i class="fas fa-robot"></i> వాయిస్ బాట్ ప్రారంభించండి</a>
+        <a href="{% url 'train_model_view' %}"><i class="fas fa-brain"></i> శిక్షణ</a>
+        <a href="{% url 'predict_crop_view' %}"><i class="fas fa-leaf"></i> పంట అంచనా</a>
+        <a href="{% url 'userlogin' %}"><i class="fas fa-sign-out-alt"></i> లాగ్ అవుట్</a>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <h2>🌱 సరైన పంటను అంచనా వేయండి</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>నైట్రోజన్ (N)</label>
+                    <input type="number" name="N" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ఫాస్ఫరస్ (P)</label>
+                    <input type="number" name="P" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>పోటాషియం (K)</label>
+                    <input type="number" name="K" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ఉష్ణోగ్రత (°C)</label>
+                    <input type="number" name="temperature" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ఆర్ద్రత (%)</label>
+                    <input type="number" name="humidity" required>
+                </div>
+
+                <div class="form-group">
+                    <label>పిహెచ్ స్థాయి</label>
+                    <input type="number" name="ph" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>వర్షపాతం (mm)</label>
+                    <input type="number" name="rainfall" required>
+                </div>
+            </div>
+
+            <button type="submit">🌟 పంటను అంచనా వేయండి</button>
+        </form>
+
+        {% if prediction %}
+        <h2>🌾 సూచించిన పంట: {{ prediction }}</h2>
+
+        <h3>📊 మీరు ఇచ్చిన వివరాలు</h3>
+
+        <table>
+            <tr>
+                <th>పరామితి</th>
+                <th>విలువ</th>
+            </tr>
+            <tr><td>నైట్రోజన్</td><td>{{ N }}</td></tr>
+            <tr><td>ఫాస్ఫరస్</td><td>{{ P }}</td></tr>
+            <tr><td>పోటాషియం</td><td>{{ K }}</td></tr>
+            <tr><td>ఉష్ణోగ్రత</td><td>{{ temperature }}</td></tr>
+            <tr><td>ఆర్ద్రత</td><td>{{ humidity }}</td></tr>
+            <tr><td>పిహెచ్</td><td>{{ ph }}</td></tr>
+            <tr><td>వర్షపాతం</td><td>{{ rainfall }}</td></tr>
+        </table>
+
+        {% if class_probabilities %}
+        <h3>📊 అన్ని పంటల విశ్వసనీయత (%)</h3>
+
+        <table>
+            <tr>
+                <th>పంట</th>
+                <th>శాతం</th>
+            </tr>
+
+            {% for label, prob in class_probabilities.items %}
+            <tr>
+                <td>{{ label }}</td>
+                <td>{{ prob }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
